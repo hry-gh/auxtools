@@ -2,7 +2,7 @@ use auxtools::*;
 use winapi::{
 	shared::ntdef::LONG,
 	um::{errhandlingapi::SetUnhandledExceptionFilter, winnt::EXCEPTION_POINTERS},
-	vc::excpt::EXCEPTION_EXECUTE_HANDLER
+	vc::excpt::EXCEPTION_EXECUTE_HANDLER,
 };
 
 use crate::{server_types::BreakpointReason, DEBUG_SERVER};

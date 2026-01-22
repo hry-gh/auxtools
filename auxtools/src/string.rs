@@ -4,19 +4,19 @@ use std::{ffi::CStr, fmt};
 /// A wrapper around [Values](struct.Value.html) that make working with strings
 /// a little easier
 pub struct StringRef {
-	pub value: Value
+	pub value: Value,
 }
 
 impl StringRef {
 	pub fn new(string: &str) -> DMResult<Self> {
 		Ok(StringRef {
-			value: Value::from_string(string)?
+			value: Value::from_string(string)?,
 		})
 	}
 
 	pub fn from_raw(data: &[u8]) -> DMResult<Self> {
 		Ok(StringRef {
-			value: Value::from_string_raw(data)?
+			value: Value::from_string_raw(data)?,
 		})
 	}
 
@@ -28,7 +28,7 @@ impl StringRef {
 		// Here we're going from value -> raw -> new value because to get that juicy
 		// static lifetime
 		Some(StringRef {
-			value: unsafe { Value::from_raw(value.raw) }
+			value: unsafe { Value::from_raw(value.raw) },
 		})
 	}
 
@@ -36,8 +36,8 @@ impl StringRef {
 		StringRef {
 			value: Value::from_raw(raw_types::values::Value {
 				tag: raw_types::values::ValueTag::String,
-				data: raw_types::values::ValueData { string: id }
-			})
+				data: raw_types::values::ValueData { string: id },
+			}),
 		}
 	}
 
@@ -47,8 +47,8 @@ impl StringRef {
 		StringRef {
 			value: Value::from_raw(raw_types::values::Value {
 				tag: raw_types::values::ValueTag::String,
-				data: raw_types::values::ValueData { string: string_id }
-			})
+				data: raw_types::values::ValueData { string: string_id },
+			}),
 		}
 	}
 
@@ -132,7 +132,7 @@ impl fmt::Debug for StringRef {
 					Some(43) => b"\\icon[]",
 					Some(44) => b"\\roman[]",
 					Some(45) => b"\\Roman[]",
-					Some(_) => b"[UNKNONWN FORMAT SPECIFIER]"
+					Some(_) => b"[UNKNONWN FORMAT SPECIFIER]",
 				});
 				continue;
 			}

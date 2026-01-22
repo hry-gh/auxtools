@@ -50,7 +50,7 @@ fn get_next_id() -> f32 {
 #[derive(Copy, Clone)]
 pub struct WeakValue {
 	inner: raw_types::values::Value,
-	id: f32
+	id: f32,
 }
 
 impl WeakValue {
@@ -83,7 +83,7 @@ impl WeakValue {
 	pub fn upgrade_or_null(&self) -> Value {
 		match self.upgrade() {
 			Some(v) => v,
-			None => Value::NULL
+			None => Value::NULL,
 		}
 	}
 }

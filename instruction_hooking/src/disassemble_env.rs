@@ -21,7 +21,7 @@ impl dmasm::disassembler::DisassembleEnv for DisassembleEnv {
 			let value = Value::new(std::mem::transmute(tag as u8), std::mem::transmute(data));
 			match value.to_dmstring() {
 				Ok(s) => Some(s.data().to_vec()),
-				_ => None
+				_ => None,
 			}
 		}
 	}

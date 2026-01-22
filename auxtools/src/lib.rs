@@ -22,7 +22,7 @@ mod weak_value;
 
 use std::{
 	ffi::c_void,
-	sync::atomic::{AtomicBool, Ordering}
+	sync::atomic::{AtomicBool, Ordering},
 };
 
 pub use auxtools_impl::{full_shutdown, hook, init, pin_dll, runtime_handler, shutdown};
@@ -213,7 +213,7 @@ fn pin_dll() -> Result<(), ()> {
 
 		let flags = match PIN_DLL.load(Ordering::Relaxed) {
 			true => GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN,
-			false => GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS
+			false => GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
 		};
 
 		let res = GetModuleHandleExW(flags, pin_dll as *const _, &mut module);

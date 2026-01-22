@@ -27,7 +27,7 @@ use std::{
 	cell::RefCell,
 	ffi::{CStr, CString},
 	os::raw::{c_char, c_int},
-	slice
+	slice,
 };
 
 static EMPTY_STRING: c_char = 0;
@@ -63,7 +63,7 @@ pub fn byond_return(value: Option<Vec<u8>>) -> *const c_char {
 			};
 			cell.replace(cstring);
 			cell.borrow().as_ptr()
-		})
+		}),
 	}
 }
 

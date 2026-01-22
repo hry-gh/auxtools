@@ -10,7 +10,7 @@ use instruction_hooking::INSTRUCTION_HOOKS;
 
 fn with_tracker_option<F>(f: F, create: bool)
 where
-	F: FnOnce(&mut Tracker)
+	F: FnOnce(&mut Tracker),
 {
 	unsafe {
 		let hooks = INSTRUCTION_HOOKS.get_mut();
@@ -47,7 +47,7 @@ fn start_code_coverage(coverage_file: Value) {
 		|tracker| {
 			init_result = tracker.init_context(coverage_file_string.clone());
 		},
-		true
+		true,
 	);
 
 	if !init_result {
@@ -73,10 +73,10 @@ fn stop_code_coverage(coverage_file: Value) {
 						Ok(Value::NULL)
 					}
 				}
-				Err(error) => Err(runtime!("A error occurred while trying to save the coverage file: {}", error))
+				Err(error) => Err(runtime!("A error occurred while trying to save the coverage file: {}", error)),
 			}
 		},
-		false
+		false,
 	);
 
 	result

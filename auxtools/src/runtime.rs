@@ -9,7 +9,7 @@ use crate::value::Value;
 /// failure states.
 #[derive(Debug)]
 pub struct Runtime {
-	pub message: String
+	pub message: String,
 }
 
 impl Runtime {

@@ -4,7 +4,7 @@ use crate::inventory;
 pub enum InitLevel {
 	Full,
 	Partial,
-	None
+	None,
 }
 
 pub static mut REQUIRED_INIT: InitLevel = InitLevel::Full;

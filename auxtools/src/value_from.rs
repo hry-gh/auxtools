@@ -22,9 +22,12 @@ impl From<u32> for Value {
 impl From<bool> for Value {
 	fn from(b: bool) -> Self {
 		unsafe {
-			Value::new(raw_types::values::ValueTag::Number, raw_types::values::ValueData {
-				number: if b { 1.0 } else { 0.0 }
-			})
+			Value::new(
+				raw_types::values::ValueTag::Number,
+				raw_types::values::ValueData {
+					number: if b { 1.0 } else { 0.0 },
+				},
+			)
 		}
 	}
 }

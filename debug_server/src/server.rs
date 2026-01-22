@@ -6,19 +6,19 @@ use std::{
 	net::{SocketAddr, TcpListener, TcpStream},
 	sync::mpsc,
 	thread,
-	thread::JoinHandle
+	thread::JoinHandle,
 };
 
 use auxtools::{
 	raw_types::values::{ValueData, ValueTag},
-	*
+	*,
 };
 use clap::{Arg, Command};
 use instruction_hooking::disassemble_env;
 
 use super::{
 	instruction_hooking::{get_hooked_offsets, hook_instruction, unhook_instruction},
-	server_types::*
+	server_types::*,
 };
 use crate::mem_profiler;
 
@@ -28,13 +28,13 @@ enum Variables {
 	Locals { frame: u32 },
 	ObjectVars(Value),
 	ListContents(Value),
-	ListPair { key: Value, value: Value }
+	ListPair { key: Value, value: Value },
 }
 
 struct State {
 	stacks: debug::CallStacks,
 	variables: RefCell<Vec<Variables>>,
-	variables_to_refs: RefCell<HashMap<Variables, VariablesRef>>
+	variables_to_refs: RefCell<HashMap<Variables, VariablesRef>>,
 }
 
 impl State {
@@ -42,7 +42,7 @@ impl State {
 		Self {
 			stacks: debug::CallStacks::new(),
 			variables: RefCell::new(vec![]),
-			variables_to_refs: RefCell::new(HashMap::new())
+			variables_to_refs: RefCell::new(HashMap::new()),
 		}
 	}
 
@@ -85,7 +85,7 @@ enum ServerStream {
 	Connected(TcpStream),
 
 	// The server has finished being used
-	Disconnected
+	Disconnected,
 }
 
 pub struct Server {
@@ -97,11 +97,11 @@ pub struct Server {
 	in_eval: bool,
 	eval_error: Option<String>,
 	conditional_breakpoints: HashMap<(raw_types::procs::ProcId, u16), String>,
-	app: Command<'static>
+	app: Command<'static>,
 }
 
 struct ServerThread {
-	requests: mpsc::Sender<Request>
+	requests: mpsc::Sender<Request>,
 }
 
 impl Server {
@@ -122,18 +122,18 @@ impl Server {
 					.arg(
 						Arg::new("proc")
 							.help("Path of the proc to disassemble (e.g. /proc/do_stuff)")
-							.takes_value(true)
+							.takes_value(true),
 					)
 					.arg(
 						Arg::new("id")
 							.help("Id of the proc to disassemble (for when multiple procs are defined with the same path)")
-							.takes_value(true)
-					)
+							.takes_value(true),
+					),
 			)
 			.subcommand(
 				Command::new("guest_override")
 					.about("Override the CKey used by guest connections")
-					.arg(Arg::new("ckey").takes_value(true))
+					.arg(Arg::new("ckey").takes_value(true)),
 			)
 			.subcommand(
 				Command::new("mem_profiler")
@@ -141,9 +141,9 @@ impl Server {
 					.subcommand(
 						Command::new("begin")
 							.about("Begins memory profiling. Output goes to the specified file path")
-							.arg(Arg::new("path").help("Where to output memory profiler results").takes_value(true))
+							.arg(Arg::new("path").help("Where to output memory profiler results").takes_value(true)),
 					)
-					.subcommand(Command::new("end").about("Finishes current memory profiler."))
+					.subcommand(Command::new("end").about("Finishes current memory profiler.")),
 			)
 	}
 
@@ -167,7 +167,7 @@ impl Server {
 			in_eval: false,
 			eval_error: None,
 			conditional_breakpoints: HashMap::new(),
-			app: Self::setup_app()
+			app: Self::setup_app(),
 		};
 
 		server.process_until_configured();
@@ -189,7 +189,7 @@ impl Server {
 			in_eval: false,
 			eval_error: None,
 			conditional_breakpoints: HashMap::new(),
-			app: Self::setup_app()
+			app: Self::setup_app(),
 		})
 	}
 
@@ -237,7 +237,7 @@ impl Server {
 				}
 			}
 
-			None => None
+			None => None,
 		}
 	}
 
@@ -282,7 +282,7 @@ impl Server {
 		if List::is_list(value) {
 			match List::from_value(value) {
 				Ok(list) => format!("/list {{len = {}}}", list.len()),
-				Err(Runtime { message }) => format!("/list (failed to get len: {:?})", message)
+				Err(Runtime { message }) => format!("/list (failed to get len: {:?})", message),
 			}
 		} else {
 			match value.to_string() {
@@ -302,7 +302,7 @@ impl Server {
 		Variable {
 			name,
 			value: stringified,
-			variables
+			variables,
 		}
 	}
 
@@ -312,7 +312,7 @@ impl Server {
 
 			Some(state) if Self::is_object(value) => Some(state.get_ref(Variables::ObjectVars(value.clone()))),
 
-			_ => None
+			_ => None,
 		}
 	}
 
@@ -333,7 +333,7 @@ impl Server {
 						variables.push(Variable {
 							name: format!("[{}]", i),
 							value: format!("{} = {}", Self::stringify(&key), Self::stringify(&value)),
-							variables: Some(state.get_ref(Variables::ListPair { key, value }))
+							variables: Some(state.get_ref(Variables::ListPair { key, value })),
 						});
 
 						continue;
@@ -384,7 +384,7 @@ impl Server {
 		let stack_id = stack_id as usize;
 		let stacks = match &self.state {
 			Some(state) => &state.stacks,
-			None => return None
+			None => return None,
 		};
 
 		if stack_id == 0 {
@@ -398,7 +398,7 @@ impl Server {
 		let stack_id = stack_id as usize;
 		let stacks = match &self.state {
 			Some(state) => &state.stacks,
-			None => return 0
+			None => return 0,
 		};
 
 		if stack_id == 0 {
@@ -418,7 +418,7 @@ impl Server {
 		let mut frame_index = frame_index as usize;
 		let stacks = match &self.state {
 			Some(state) => &state.stacks,
-			None => return None
+			None => return None,
 		};
 
 		if frame_index < stacks.active.len() {
@@ -494,7 +494,7 @@ impl Server {
 			Some(proc) => proc,
 			None => {
 				self.send_or_disconnect(Response::BreakpointSet {
-					result: BreakpointSetResult::Failed
+					result: BreakpointSetResult::Failed,
 				});
 				return;
 			}
@@ -507,13 +507,13 @@ impl Server {
 				}
 
 				self.send_or_disconnect(Response::BreakpointSet {
-					result: BreakpointSetResult::Success { line }
+					result: BreakpointSetResult::Success { line },
 				});
 			}
 
 			Err(_) => {
 				self.send_or_disconnect(Response::BreakpointSet {
-					result: BreakpointSetResult::Failed
+					result: BreakpointSetResult::Failed,
 				});
 			}
 		}
@@ -524,7 +524,7 @@ impl Server {
 			Some(proc) => proc,
 			None => {
 				self.send_or_disconnect(Response::BreakpointSet {
-					result: BreakpointSetResult::Failed
+					result: BreakpointSetResult::Failed,
 				});
 				return;
 			}
@@ -549,20 +549,20 @@ impl Server {
 				let mut ret = vec![];
 				ret.push(Stack {
 					id: 0,
-					name: state.stacks.active[0].proc.path.clone()
+					name: state.stacks.active[0].proc.path.clone(),
 				});
 
 				for (idx, stack) in state.stacks.suspended.iter().enumerate() {
 					ret.push(Stack {
 						id: (idx + 1) as u32,
-						name: stack[0].proc.path.clone()
+						name: stack[0].proc.path.clone(),
 					});
 				}
 
 				ret
 			}
 
-			None => vec![]
+			None => vec![],
 		};
 
 		self.send_or_disconnect(Response::Stacks { stacks });
@@ -587,22 +587,22 @@ impl Server {
 
 					let proc_ref = ProcRef {
 						path: stack[i].proc.path.to_owned(),
-						override_id: stack[i].proc.override_id()
+						override_id: stack[i].proc.override_id(),
 					};
 
 					frames.push(StackFrame {
 						id: frame_base + (i as u32),
 						instruction: InstructionRef {
 							proc: proc_ref.clone(),
-							offset: stack[i].offset as u32
+							offset: stack[i].offset as u32,
 						},
-						line: self.get_line_number(proc_ref, stack[i].offset as u32)
+						line: self.get_line_number(proc_ref, stack[i].offset as u32),
 					});
 				}
 
 				Response::StackFrames {
 					frames,
-					total_count: stack.len() as u32
+					total_count: stack.len() as u32,
 				}
 			}
 
@@ -610,7 +610,7 @@ impl Server {
 				self.notify("received StackFrames request when not paused");
 				Response::StackFrames {
 					frames: vec![],
-					total_count: 0
+					total_count: 0,
 				}
 			}
 		};
@@ -623,7 +623,7 @@ impl Server {
 			let response = Response::Scopes {
 				arguments: None,
 				locals: None,
-				globals: None
+				globals: None,
 			};
 
 			self.send_or_disconnect(response);
@@ -640,7 +640,7 @@ impl Server {
 		let response = Response::Scopes {
 			arguments: Some(state.get_ref(arguments)),
 			locals: Some(state.get_ref(locals)),
-			globals: Some(state.get_ref(globals))
+			globals: Some(state.get_ref(globals)),
 		};
 
 		self.send_or_disconnect(response);
@@ -652,7 +652,7 @@ impl Server {
 				Some(vars) => match vars {
 					Variables::Arguments { frame } => Response::Variables { vars: self.get_args(frame) },
 					Variables::Locals { frame } => Response::Variables {
-						vars: self.get_locals(frame)
+						vars: self.get_locals(frame),
 					},
 					Variables::ObjectVars(value) => match self.object_to_variables(&value) {
 						Ok(vars) => Response::Variables { vars },
@@ -675,8 +675,8 @@ impl Server {
 						vars: vec![
 							self.value_to_variable("key".to_owned(), &key),
 							self.value_to_variable("value".to_owned(), &value),
-						]
-					}
+						],
+					},
 				},
 
 				None => {
@@ -727,7 +727,7 @@ impl Server {
 							}
 						},
 
-						None => "no ckey provided".to_owned()
+						None => "no ckey provided".to_owned(),
 					},
 
 					Some(("mem_profiler", matches)) => match matches.subcommand() {
@@ -736,7 +736,7 @@ impl Server {
 								.map(|_| "Memory profiler enabled".to_owned())
 								.unwrap_or_else(|e| format!("Failed: {}", e)),
 
-							None => "no path provided".to_owned()
+							None => "no path provided".to_owned(),
 						},
 
 						Some(("end", _)) => {
@@ -744,13 +744,13 @@ impl Server {
 							"Memory profiler disabled".to_owned()
 						}
 
-						_ => "unknown memory profiler sub-command".to_owned()
+						_ => "unknown memory profiler sub-command".to_owned(),
 					},
 
-					_ => "unknown command".to_owned()
+					_ => "unknown command".to_owned(),
 				}
 			}
-			Err(e) => e.to_string()
+			Err(e) => e.to_string(),
 		};
 
 		response
@@ -762,7 +762,7 @@ impl Server {
 			Usr,
 			Src,
 			Arg(u32),
-			Local(u32)
+			Local(u32),
 		}
 
 		let (ctx, instance, args) = match frame_id {
@@ -898,7 +898,7 @@ impl Server {
 			let response = self.handle_command(frame_id, command);
 			self.send_or_disconnect(Response::Eval(EvalResponse {
 				value: response,
-				variables: None
+				variables: None,
 			}));
 			return;
 		}
@@ -907,19 +907,19 @@ impl Server {
 			Some(result) => {
 				let variables = match context {
 					Some(str) if str == "repl" => None,
-					_ => self.value_to_variables_ref(&result)
+					_ => self.value_to_variables_ref(&result),
 				};
 
 				self.send_or_disconnect(Response::Eval(EvalResponse {
 					value: Self::stringify(&result),
-					variables
+					variables,
 				}));
 			}
 
 			None => {
 				self.send_or_disconnect(Response::Eval(EvalResponse {
 					value: "<no value>".to_owned(),
-					variables: None
+					variables: None,
 				}));
 			}
 		}
@@ -956,7 +956,7 @@ impl Server {
 				}
 			}
 
-			None => "Proc not found".to_owned()
+			None => "Proc not found".to_owned(),
 		}
 	}
 
@@ -975,18 +975,18 @@ impl Server {
 			Request::StackFrames {
 				stack_id,
 				start_frame,
-				count
+				count,
 			} => self.handle_stack_frames(stack_id, start_frame, count),
 
 			Request::LineNumber { proc, offset } => {
 				self.send_or_disconnect(Response::LineNumber {
-					line: self.get_line_number(proc, offset)
+					line: self.get_line_number(proc, offset),
 				});
 			}
 
 			Request::Offset { proc, line } => {
 				self.send_or_disconnect(Response::Offset {
-					offset: self.get_offset(proc, line)
+					offset: self.get_offset(proc, line),
 				});
 			}
 
@@ -1004,9 +1004,9 @@ impl Server {
 				let response = self.get_stack_frame(frame_id).map(|frame| InstructionRef {
 					proc: ProcRef {
 						path: frame.proc.path.to_owned(),
-						override_id: frame.proc.override_id()
+						override_id: frame.proc.override_id(),
 					},
-					offset: frame.offset as u32
+					offset: frame.offset as u32,
 				});
 
 				self.send_or_disconnect(Response::CurrentInstruction(response));

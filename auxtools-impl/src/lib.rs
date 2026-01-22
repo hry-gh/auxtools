@@ -15,7 +15,7 @@ fn from_signature(s: String) -> Vec<Option<u8>> {
 						hex::decode(byte).map(|decoded_byte| decoded_byte[0]).ok()
 					}
 				}
-				_ => None
+				_ => None,
 			}
 		})
 		.collect()
@@ -26,7 +26,7 @@ pub fn convert_signature(input: TokenStream) -> TokenStream {
 	let string = parse_macro_input!(input as Lit);
 	let string = match string {
 		Lit::Str(lit) => lit.value(),
-		_ => panic!("not string input")
+		_ => panic!("not string input"),
 	};
 
 	let streams: Vec<proc_macro2::TokenStream> = from_signature(string)
@@ -52,7 +52,7 @@ pub fn convert_signature(input: TokenStream) -> TokenStream {
 fn extract_args(a: &syn::FnArg) -> &syn::PatType {
 	match a {
 		syn::FnArg::Typed(p) => p,
-		_ => panic!("Not supported on types with `self`!")
+		_ => panic!("Not supported on types with `self`!"),
 	}
 }
 
@@ -65,7 +65,7 @@ pub fn init(attr: TokenStream, item: TokenStream) -> TokenStream {
 	let func_type = match init_type.to_string().as_str() {
 		"full" => quote! { auxtools::FullInitFunc },
 		"partial" => quote! { auxtools::PartialInitFunc },
-		_ => return syn::Error::new(init_type.span(), "invalid init type").to_compile_error().into()
+		_ => return syn::Error::new(init_type.span(), "invalid init type").to_compile_error().into(),
 	};
 
 	let inventory_define = quote! {
@@ -230,7 +230,7 @@ pub fn hook(attr: TokenStream, item: TokenStream) -> TokenStream {
 				.to_compile_error()
 				.into()
 		}
-		None => quote! {}
+		None => quote! {},
 	};
 	let signature = quote! {
 		fn #func_name(

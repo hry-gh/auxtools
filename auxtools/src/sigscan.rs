@@ -53,13 +53,13 @@ macro_rules! signature_struct {
 	(call, $sig:tt) => {
 		$crate::sigscan::Signature {
 			treatment: $crate::sigscan::SignatureTreatment::OffsetByCall,
-			bytes: signature!($sig)
+			bytes: signature!($sig),
 		}
 	};
 	($offset:literal, $sig:tt) => {
 		$crate::sigscan::Signature {
 			treatment: $crate::sigscan::SignatureTreatment::OffsetByInt($offset),
-			bytes: signature!($sig)
+			bytes: signature!($sig),
 		}
 	};
 	(($spec:tt, $sig:tt)) => {
@@ -68,7 +68,7 @@ macro_rules! signature_struct {
 	($sig:tt) => {
 		$crate::sigscan::Signature {
 			treatment: $crate::sigscan::SignatureTreatment::NoOffset,
-			bytes: signature!($sig)
+			bytes: signature!($sig),
 		}
 	};
 }
@@ -170,12 +170,12 @@ macro_rules! find_signatures_result {
 pub enum SignatureTreatment {
 	NoOffset,
 	OffsetByInt(isize),
-	OffsetByCall
+	OffsetByCall,
 }
 
 pub struct Signature {
 	pub treatment: SignatureTreatment,
-	pub bytes: &'static [Option<u8>]
+	pub bytes: &'static [Option<u8>],
 }
 
 impl Signature {
@@ -195,7 +195,7 @@ impl Signature {
 
 pub enum SignatureMap {
 	AllVersions(Signature),
-	VersionDependent(Vec<((Bound<&'static u32>, Bound<&'static u32>), Signature)>)
+	VersionDependent(Vec<((Bound<&'static u32>, Bound<&'static u32>), Signature)>),
 }
 
 impl SignatureMap {
@@ -205,7 +205,7 @@ impl SignatureMap {
 			Self::VersionDependent(map) => map
 				.iter()
 				.find(|(version_range, _)| version_range.contains(&version))
-				.and_then(|(_, signature)| signature.find(scanner))
+				.and_then(|(_, signature)| signature.find(scanner)),
 		}
 	}
 }

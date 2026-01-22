@@ -1,7 +1,7 @@
 use std::{
 	cell::RefCell,
 	ffi::{c_void, CStr},
-	os::raw::c_char
+	os::raw::c_char,
 };
 
 use fxhash::FxHashMap;
@@ -13,7 +13,7 @@ use crate::runtime::DMResult;
 #[doc(hidden)]
 pub struct CompileTimeHook {
 	pub proc_path: &'static str,
-	pub hook: ProcHook
+	pub hook: ProcHook,
 }
 
 inventory::collect!(CompileTimeHook);
@@ -37,20 +37,20 @@ extern "C" {
 		args: *mut raw_types::values::Value,
 		args_count_l: usize,
 		unk_1: u32,
-		unk_2: u32
+		unk_2: u32,
 	) -> raw_types::values::Value;
 }
 
 struct Detours {
 	pub runtime_detour: Option<RawDetour>,
-	pub call_proc_detour: Option<RawDetour>
+	pub call_proc_detour: Option<RawDetour>,
 }
 
 impl Detours {
 	pub const fn new() -> Self {
 		Self {
 			runtime_detour: None,
-			call_proc_detour: None
+			call_proc_detour: None,
 		}
 	}
 }
@@ -61,7 +61,7 @@ pub enum HookFailure {
 	NotInitialized,
 	ProcNotFound,
 	AlreadyHooked,
-	UnknownFailure
+	UnknownFailure,
 }
 
 impl std::fmt::Debug for HookFailure {
@@ -70,7 +70,7 @@ impl std::fmt::Debug for HookFailure {
 			Self::NotInitialized => write!(f, "Library not initialized"),
 			Self::ProcNotFound => write!(f, "Proc not found"),
 			Self::AlreadyHooked => write!(f, "Proc is already hooked"),
-			Self::UnknownFailure => write!(f, "Unknown failure")
+			Self::UnknownFailure => write!(f, "Unknown failure"),
 		}
 	}
 }
@@ -84,7 +84,7 @@ pub fn init() -> Result<(), String> {
 
 		let call_hook = RawDetour::new(
 			raw_types::funcs::call_proc_by_id_byond as *const (),
-			call_proc_by_id_hook_trampoline as *const ()
+			call_proc_by_id_hook_trampoline as *const (),
 		)
 		.unwrap();
 
@@ -137,7 +137,7 @@ pub fn clear_hooks() {
 pub fn hook<S: Into<String>>(name: S, hook: ProcHook) -> Result<(), HookFailure> {
 	match super::proc::get_proc(name) {
 		Some(p) => hook_by_id(p.id, hook, p.path.to_owned()),
-		None => Err(HookFailure::ProcNotFound)
+		None => Err(HookFailure::ProcNotFound),
 	}
 }
 
@@ -167,7 +167,7 @@ extern "C" fn call_proc_by_id_hook(
 	args_ptr: *mut raw_types::values::Value,
 	num_args: usize,
 	_unknown2: u32,
-	_unknown3: u32
+	_unknown3: u32,
 ) -> u8 {
 	match PROC_HOOKS.with(|h| match h.borrow().get(&proc_id) {
 		Some((hook, path)) => {
@@ -179,7 +179,7 @@ extern "C" fn call_proc_by_id_hook(
 					std::slice::from_raw_parts(args_ptr, num_args)
 						.iter()
 						.map(|v| Value::from_raw_owned(*v))
-						.collect()
+						.collect(),
 				)
 			};
 
@@ -201,7 +201,7 @@ extern "C" fn call_proc_by_id_hook(
 				}
 			}
 		}
-		None => None
+		None => None,
 	}) {
 		Some(result) => {
 			unsafe {
@@ -209,6 +209,6 @@ extern "C" fn call_proc_by_id_hook(
 			}
 			1
 		}
-		None => 0
+		None => 0,
 	}
 }
