@@ -69,7 +69,7 @@ pub enum ValueTag {
 	Alist = 0x55,
 	PixLoc = 0x56,
 	Vector = 0x57,
-	Callee = 0x58,
+	Callee = 0x58
 }
 
 impl fmt::Display for Value {
@@ -84,7 +84,7 @@ impl fmt::Display for Value {
 					assert_eq!(funcs::get_string_table_entry(&mut entry, id), 1);
 					write!(f, "{:?}", CStr::from_ptr((*entry).data).to_string_lossy())
 				}
-				_ => write!(f, "Value({}, {})", self.tag as u8, self.data.id),
+				_ => write!(f, "Value({}, {})", self.tag as u8, self.data.id)
 			}
 		}
 	}
@@ -102,7 +102,7 @@ impl fmt::Debug for Value {
 					assert_eq!(funcs::get_string_table_entry(&mut entry, id), 1);
 					write!(f, "{:?}", CStr::from_ptr((*entry).data).to_string_lossy())
 				}
-				_ => write!(f, "Value({}, {})", self.tag as u8, self.data.id),
+				_ => write!(f, "Value({}, {})", self.tag as u8, self.data.id)
 			}
 		}
 	}
@@ -121,7 +121,7 @@ pub union ValueData {
 	pub string: strings::StringId,
 	pub number: f32,
 	pub id: u32,
-	pub list: lists::ListId,
+	pub list: lists::ListId
 }
 
 /// Internal thing used when interfacing with BYOND. You shouldn't need to use
@@ -130,5 +130,5 @@ pub union ValueData {
 #[derive(Copy, Clone)]
 pub struct Value {
 	pub tag: ValueTag,
-	pub data: ValueData,
+	pub data: ValueData
 }

@@ -1,6 +1,6 @@
 use std::{
 	ffi::{c_void, CStr, CString},
-	os::raw::{c_char, c_int},
+	os::raw::{c_char, c_int}
 };
 
 use libc::{dl_iterate_phdr, dl_phdr_info, Elf32_Phdr, PT_LOAD};
@@ -10,11 +10,11 @@ struct CallbackData {
 	module_name_ptr: *const c_char,
 	memory_start: usize,
 	memory_len: usize,
-	memory_area: Option<&'static [u8]>,
+	memory_area: Option<&'static [u8]>
 }
 
 pub struct Scanner {
-	module_name: String,
+	module_name: String
 }
 
 extern "C" fn dl_phdr_callback(info: *mut dl_phdr_info, _size: usize, data: *mut c_void) -> c_int {
@@ -42,7 +42,7 @@ extern "C" fn dl_phdr_callback(info: *mut dl_phdr_info, _size: usize, data: *mut
 impl Scanner {
 	pub fn for_module(name: &str) -> Option<Scanner> {
 		Some(Scanner {
-			module_name: name.to_string(),
+			module_name: name.to_string()
 		})
 	}
 
@@ -53,7 +53,7 @@ impl Scanner {
 			module_name_ptr,
 			memory_start: 0,
 			memory_len: 0,
-			memory_area: None,
+			memory_area: None
 		};
 		unsafe { dl_iterate_phdr(Some(dl_phdr_callback), &mut data as *mut CallbackData as *mut c_void) };
 

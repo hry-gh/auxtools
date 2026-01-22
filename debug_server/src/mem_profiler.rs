@@ -4,7 +4,7 @@ use std::{
 	ffi::{c_void, CString},
 	fs::File,
 	io,
-	os::raw::c_char,
+	os::raw::c_char
 };
 
 use auxtools::{raw_types::procs::ProcId, *};
@@ -174,14 +174,14 @@ static mut STATE: UnsafeCell<Option<State>> = UnsafeCell::new(None);
 
 struct State {
 	file: File,
-	live_allocs: HashMap<*const c_void, Allocation>,
+	live_allocs: HashMap<*const c_void, Allocation>
 }
 
 impl State {
 	fn new(dump_path: &str) -> io::Result<State> {
 		Ok(State {
 			file: File::create(dump_path)?,
-			live_allocs: HashMap::new(),
+			live_allocs: HashMap::new()
 		})
 	}
 
@@ -239,7 +239,7 @@ impl State {
 
 struct Allocation {
 	proc: ProcId,
-	size: usize,
+	size: usize
 }
 
 pub fn begin(path: &str) -> io::Result<()> {

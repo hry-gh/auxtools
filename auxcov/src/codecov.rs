@@ -6,7 +6,7 @@ use std::{
 	io::Error,
 	panic::catch_unwind,
 	path::{Path, PathBuf},
-	rc::Rc,
+	rc::Rc
 };
 
 use auxtools::{raw_types::strings::StringId, *};
@@ -17,13 +17,13 @@ use instruction_hooking::{disassemble_env::DisassembleEnv, InstructionHook};
 struct TrackerContext {
 	output_file_name: String,
 	proc_id_map: Vec<Option<Rc<RefCell<Vec<u64>>>>>,
-	filename_map: HashMap<String, Rc<RefCell<Vec<u64>>>>,
+	filename_map: HashMap<String, Rc<RefCell<Vec<u64>>>>
 }
 
 pub struct Tracker {
 	hittable_lines: HashMap<String, HashSet<u32>>,
 	contexts: Vec<TrackerContext>,
-	total_procs: u32,
+	total_procs: u32
 }
 
 impl Tracker {
@@ -50,7 +50,7 @@ impl Tracker {
 							let string_ref_result = StringRef::from_raw(&file.0);
 							match string_ref_result {
 								Ok(string_ref) => current_file_option = Some(string_ref),
-								Err(_) => current_file_option = None,
+								Err(_) => current_file_option = None
 							}
 						}
 						Instruction::DbgLine(line) => {
@@ -75,7 +75,7 @@ impl Tracker {
 		Tracker {
 			hittable_lines,
 			contexts: Vec::new(),
-			total_procs: i,
+			total_procs: i
 		}
 	}
 
@@ -87,7 +87,7 @@ impl Tracker {
 		let mut context: TrackerContext = TrackerContext {
 			output_file_name,
 			proc_id_map: Vec::new(),
-			filename_map: HashMap::new(),
+			filename_map: HashMap::new()
 		};
 
 		context.proc_id_map.reserve(self.total_procs as usize);
@@ -163,7 +163,7 @@ impl Tracker {
 				self.contexts.remove(remove_index);
 				result.map(|_| true)
 			}
-			None => Ok(false),
+			None => Ok(false)
 		}
 	}
 
@@ -219,7 +219,7 @@ impl TrackerContext {
 		filename_id: StringId,
 		proc_map_index: usize,
 		line: usize,
-		known_file_name: Option<&String>,
+		known_file_name: Option<&String>
 	) -> Option<(String, bool)> {
 		let needs_extending = self.proc_id_map.len() < proc_map_index + 1;
 
@@ -330,15 +330,11 @@ impl TrackerContext {
 				}
 
 				let path = PathBuf::from(file_name);
-				(
-					path.clone(),
-					path,
-					CovResult {
-						lines: new_map,
-						branches: BTreeMap::default(),
-						functions: FunctionMap::default(),
-					},
-				)
+				(path.clone(), path, CovResult {
+					lines: new_map,
+					branches: BTreeMap::default(),
+					functions: FunctionMap::default()
+				})
 			})
 			.collect();
 

@@ -13,20 +13,20 @@ fn main() {
 			Arg::new("major")
 				.help("major BYOND version to fetch (e.g. 513)")
 				.required(true)
-				.takes_value(true),
+				.takes_value(true)
 		)
 		.arg(
 			Arg::new("minor")
 				.help("minor BYOND version to fetch (e.g. 1539)")
 				.required(true)
-				.takes_value(true),
+				.takes_value(true)
 		)
 		.arg(
 			Arg::new("destination")
 				.allow_invalid_utf8(true)
 				.help("directory to extract the BYOND build into")
 				.required(true)
-				.takes_value(true),
+				.takes_value(true)
 		)
 		.get_matches();
 

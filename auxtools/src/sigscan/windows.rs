@@ -2,13 +2,13 @@ use std::{mem, ptr};
 
 use winapi::{
 	shared::minwindef,
-	um::{libloaderapi, processthreadsapi, psapi},
+	um::{libloaderapi, processthreadsapi, psapi}
 };
 
 pub struct Scanner {
 	_module: minwindef::HMODULE,
 	data_begin: *mut u8,
-	data_end: *mut u8,
+	data_end: *mut u8
 }
 
 impl Scanner {
@@ -30,7 +30,7 @@ impl Scanner {
 				processthreadsapi::GetCurrentProcess(),
 				module,
 				module_info_wrapper.as_mut_ptr(),
-				mem::size_of::<psapi::MODULEINFO>() as u32,
+				mem::size_of::<psapi::MODULEINFO>() as u32
 			) == 0
 			{
 				libloaderapi::FreeLibrary(module);
@@ -45,7 +45,7 @@ impl Scanner {
 		Some(Scanner {
 			_module: module,
 			data_begin,
-			data_end,
+			data_end
 		})
 	}
 

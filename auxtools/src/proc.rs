@@ -1,7 +1,7 @@
 use std::{
 	cell::RefCell,
 	collections::{hash_map::Entry, HashMap},
-	fmt,
+	fmt
 };
 
 use ahash::RandomState;
@@ -34,7 +34,7 @@ use crate::*;
 pub struct Proc {
 	pub id: raw_types::procs::ProcId,
 	pub entry: *mut raw_types::procs::ProcEntry,
-	pub path: String,
+	pub path: String
 }
 
 impl Proc {
@@ -60,7 +60,7 @@ impl Proc {
 		Some(Proc {
 			id,
 			entry: proc_entry,
-			path: proc_name.clone(),
+			path: proc_name.clone()
 		})
 	}
 
@@ -120,7 +120,7 @@ impl Proc {
 	pub fn call(&self, args: &[&Value]) -> runtime::DMResult {
 		let mut ret = raw_types::values::Value {
 			tag: raw_types::values::ValueTag::Null,
-			data: raw_types::values::ValueData { id: 0 },
+			data: raw_types::values::ValueData { id: 0 }
 		};
 
 		unsafe {
@@ -142,7 +142,7 @@ impl Proc {
 	pub fn override_id(&self) -> u32 {
 		PROC_OVERRIDE_IDS.with(|override_ids| match override_ids.borrow().get(&self.id) {
 			Some(id) => *id,
-			None => 0,
+			None => 0
 		})
 	}
 }

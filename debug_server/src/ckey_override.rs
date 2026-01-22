@@ -27,7 +27,7 @@ fn ckey_override_init() -> Result<(), String> {
 #[derive(Debug)]
 pub enum Error {
 	UnsupportedByondVersion,
-	InvalidString,
+	InvalidString
 }
 
 pub fn override_guest_ckey(name: &str) -> Result<(), Error> {

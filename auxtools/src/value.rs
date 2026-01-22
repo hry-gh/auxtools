@@ -9,7 +9,7 @@ use std::{ffi::CString, fmt, marker::PhantomData};
 /// not keep Values around for longer than your hook's execution.
 pub struct Value {
 	pub raw: raw_types::values::Value,
-	phantom: PhantomData<*mut ()>,
+	phantom: PhantomData<*mut ()>
 }
 
 impl PartialEq for Value {
@@ -42,25 +42,25 @@ impl Value {
 	pub const GLOBAL: Self = Self {
 		raw: raw_types::values::Value {
 			tag: raw_types::values::ValueTag::World,
-			data: raw_types::values::ValueData { id: 1 },
+			data: raw_types::values::ValueData { id: 1 }
 		},
-		phantom: PhantomData {},
+		phantom: PhantomData {}
 	};
 	/// Equivalent to DM's null.
 	pub const NULL: Self = Self {
 		raw: raw_types::values::Value {
 			tag: raw_types::values::ValueTag::Null,
-			data: raw_types::values::ValueData { number: 0.0 },
+			data: raw_types::values::ValueData { number: 0.0 }
 		},
-		phantom: PhantomData {},
+		phantom: PhantomData {}
 	};
 	/// Equivalent to DM's `world`.
 	pub const WORLD: Self = Self {
 		raw: raw_types::values::Value {
 			tag: raw_types::values::ValueTag::World,
-			data: raw_types::values::ValueData { id: 0 },
+			data: raw_types::values::ValueData { id: 0 }
 		},
-		phantom: PhantomData {},
+		phantom: PhantomData {}
 	};
 
 	/// Creates a new value from raw tag and data.
@@ -71,7 +71,7 @@ impl Value {
 
 		Value {
 			raw,
-			phantom: PhantomData {},
+			phantom: PhantomData {}
 		}
 	}
 
@@ -99,9 +99,9 @@ impl Value {
 		Value {
 			raw: raw_types::values::Value {
 				tag: raw_types::values::ValueTag::Turf,
-				data: raw_types::values::ValueData { id },
+				data: raw_types::values::ValueData { id }
 			},
-			phantom: PhantomData {},
+			phantom: PhantomData {}
 		}
 	}
 
@@ -137,7 +137,7 @@ impl Value {
 	fn get_by_id(&self, name_id: raw_types::strings::StringId) -> DMResult {
 		let mut val = raw_types::values::Value {
 			tag: raw_types::values::ValueTag::Null,
-			data: raw_types::values::ValueData { id: 0 },
+			data: raw_types::values::ValueData { id: 0 }
 		};
 
 		unsafe {
@@ -194,7 +194,7 @@ impl Value {
 	pub fn as_number(&self) -> DMResult<f32> {
 		match self.raw.tag {
 			raw_types::values::ValueTag::Number => unsafe { Ok(self.raw.data.number) },
-			_ => Err(runtime!("Attempt to interpret non-number value as number")),
+			_ => Err(runtime!("Attempt to interpret non-number value as number"))
 		}
 	}
 
@@ -202,7 +202,7 @@ impl Value {
 	pub fn as_string(&self) -> DMResult<String> {
 		match self.raw.tag {
 			raw_types::values::ValueTag::String => unsafe { Ok(string::StringRef::from_id(self.raw.data.string).into()) },
-			_ => Err(runtime!("Attempt to interpret non-string value as String")),
+			_ => Err(runtime!("Attempt to interpret non-string value as String"))
 		}
 	}
 
@@ -222,7 +222,7 @@ impl Value {
 	pub fn call<S: AsRef<str>>(&self, procname: S, args: &[&Value]) -> DMResult {
 		let mut ret = raw_types::values::Value {
 			tag: raw_types::values::ValueTag::Null,
-			data: raw_types::values::ValueData { id: 0 },
+			data: raw_types::values::ValueData { id: 0 }
 		};
 
 		unsafe {
@@ -244,7 +244,7 @@ impl Value {
 				args.as_mut_ptr(),
 				args.len(),
 				0,
-				0,
+				0
 			) == 1
 			{
 				return Ok(Value::from_raw_owned(ret));
@@ -302,7 +302,7 @@ impl Value {
 	pub fn is_exact_type<S: AsRef<str>>(&self, typepath: S) -> bool {
 		match self.get_type() {
 			Err(_) => false,
-			Ok(my_type) => my_type == typepath.as_ref(),
+			Ok(my_type) => my_type == typepath.as_ref()
 		}
 	}
 
@@ -311,7 +311,7 @@ impl Value {
 			raw_types::values::ValueTag::Null => false,
 			raw_types::values::ValueTag::Number => unsafe { self.raw.data.number != 0.0 },
 
-			_ => true,
+			_ => true
 		}
 	}
 
@@ -330,10 +330,9 @@ impl Value {
 
 			assert_eq!(raw_types::funcs::get_string_id(&mut id, string.as_ptr()), 1);
 
-			Ok(Value::new(
-				raw_types::values::ValueTag::String,
-				raw_types::values::ValueData { string: id },
-			))
+			Ok(Value::new(raw_types::values::ValueTag::String, raw_types::values::ValueData {
+				string: id
+			}))
 		}
 	}
 
@@ -345,10 +344,9 @@ impl Value {
 
 			assert_eq!(raw_types::funcs::get_string_id(&mut id, string.as_ptr()), 1);
 
-			Ok(Value::new(
-				raw_types::values::ValueTag::String,
-				raw_types::values::ValueData { string: id },
-			))
+			Ok(Value::new(raw_types::values::ValueTag::String, raw_types::values::ValueData {
+				string: id
+			}))
 		}
 	}
 
@@ -362,7 +360,7 @@ impl Value {
 	pub const unsafe fn from_raw_owned(v: raw_types::values::Value) -> Value {
 		Value {
 			raw: v,
-			phantom: PhantomData {},
+			phantom: PhantomData {}
 		}
 	}
 }

@@ -5,7 +5,7 @@ use crate::*;
 /// A wrapper around [Values](struct.Value.html) that make working with lists a
 /// little easier
 pub struct List {
-	value: Value,
+	value: Value
 }
 
 impl List {
@@ -31,10 +31,10 @@ impl List {
 
 		let raw = raw_types::values::Value {
 			tag: raw_types::values::ValueTag::List,
-			data: raw_types::values::ValueData { id: id.0 },
+			data: raw_types::values::ValueData { id: id.0 }
 		};
 		Self {
-			value: unsafe { Value::from_raw_owned(raw) },
+			value: unsafe { Value::from_raw_owned(raw) }
 		}
 	}
 
@@ -43,7 +43,7 @@ impl List {
 
 		let mut value = raw_types::values::Value {
 			tag: raw_types::values::ValueTag::Null,
-			data: raw_types::values::ValueData { id: 0 },
+			data: raw_types::values::ValueData { id: 0 }
 		};
 
 		// assoc funcs for everything else

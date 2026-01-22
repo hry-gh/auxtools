@@ -8,7 +8,7 @@
 use std::{
 	cell::UnsafeCell,
 	collections::{HashMap, HashSet},
-	convert::TryFrom,
+	convert::TryFrom
 };
 
 use crate::{debug, raw_types, *};
@@ -17,7 +17,7 @@ static mut BYTECODE_ALLOCATIONS: UnsafeCell<Option<State>> = UnsafeCell::new(Non
 
 struct State {
 	allocations: HashSet<Vec<u32>>,
-	original: HashMap<raw_types::procs::ProcId, (*mut u32, u16)>,
+	original: HashMap<raw_types::procs::ProcId, (*mut u32, u16)>
 }
 
 pub fn init() {
@@ -25,7 +25,7 @@ pub fn init() {
 		let ptr = BYTECODE_ALLOCATIONS.get();
 		*ptr = Some(State {
 			allocations: HashSet::new(),
-			original: HashMap::new(),
+			original: HashMap::new()
 		});
 	}
 }

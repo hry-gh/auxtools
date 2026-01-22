@@ -3,14 +3,14 @@ use std::{cell::UnsafeCell, collections::HashMap, sync::Mutex};
 use auxtools::*;
 use instruction_hooking::{
 	disassemble_env::{self, DisassembleEnv},
-	InstructionHook,
+	InstructionHook
 };
 use lazy_static::lazy_static;
 
 use crate::{
 	server::Server,
 	server_types::{BreakpointReason, ContinueKind},
-	DEBUG_SERVER,
+	DEBUG_SERVER
 };
 
 // Could move these to dmasm
@@ -54,7 +54,7 @@ enum DebuggerAction {
 	StepOver { target: ProcInstanceRef },
 	StepInto { parent: ProcInstanceRef },
 	BreakOnNext,
-	StepOut { target: ProcInstanceRef },
+	StepOut { target: ProcInstanceRef }
 }
 
 static mut CURRENT_ACTION: DebuggerAction = DebuggerAction::None;
@@ -111,7 +111,7 @@ fn handle_breakpoint(ctx: *mut raw_types::procs::ExecutionContext, reason: Break
 	let action = unsafe {
 		match &mut *DEBUG_SERVER.get() {
 			Some(server) => server.handle_breakpoint(ctx, reason),
-			None => ContinueKind::Continue,
+			None => ContinueKind::Continue
 		}
 	};
 
@@ -120,13 +120,13 @@ fn handle_breakpoint(ctx: *mut raw_types::procs::ExecutionContext, reason: Break
 		ContinueKind::StepOver { stack_id } => {
 			let ctx = get_proc_ctx(stack_id);
 			DebuggerAction::StepOver {
-				target: ProcInstanceRef::new(unsafe { (*ctx).proc_instance }),
+				target: ProcInstanceRef::new(unsafe { (*ctx).proc_instance })
 			}
 		}
 		ContinueKind::StepInto { stack_id } => {
 			let ctx = get_proc_ctx(stack_id);
 			DebuggerAction::StepInto {
-				parent: ProcInstanceRef::new(unsafe { (*ctx).proc_instance }),
+				parent: ProcInstanceRef::new(unsafe { (*ctx).proc_instance })
 			}
 		}
 		ContinueKind::StepOut { stack_id } => {
@@ -138,7 +138,7 @@ fn handle_breakpoint(ctx: *mut raw_types::procs::ExecutionContext, reason: Break
 					DebuggerAction::None
 				} else {
 					DebuggerAction::StepOut {
-						target: ProcInstanceRef::new((*parent).proc_instance),
+						target: ProcInstanceRef::new((*parent).proc_instance)
 					}
 				}
 			}
@@ -335,7 +335,7 @@ impl InstructionHook for Server {
 
 #[derive(Debug)]
 pub enum InstructionHookError {
-	InvalidOffset,
+	InvalidOffset
 }
 
 fn find_instruction<'a>(env: &'a mut DisassembleEnv, proc: &'a Proc, offset: u32) -> Option<(dmasm::Instruction, dmasm::DebugData<'a>)> {
@@ -381,7 +381,7 @@ pub fn hook_instruction(proc: &Proc, offset: u32) -> Result<(), InstructionHookE
 	unsafe {
 		ORIGINAL_BYTECODE.lock().unwrap().insert(
 			PtrKey::new(opcode_ptr),
-			std::slice::from_raw_parts(opcode_ptr, instruction_length).to_vec(),
+			std::slice::from_raw_parts(opcode_ptr, instruction_length).to_vec()
 		);
 	}
 
@@ -394,7 +394,7 @@ pub fn hook_instruction(proc: &Proc, offset: u32) -> Result<(), InstructionHookE
 
 #[derive(Debug)]
 pub enum InstructionUnhookError {
-	InvalidOffset,
+	InvalidOffset
 }
 
 pub fn unhook_instruction(proc: &Proc, offset: u32) -> Result<(), InstructionUnhookError> {

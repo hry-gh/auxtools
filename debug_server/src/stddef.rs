@@ -1,6 +1,6 @@
 use std::{
 	ffi::{c_void, CStr, CString},
-	os::raw::c_char,
+	os::raw::c_char
 };
 
 use auxtools::*;

@@ -16,7 +16,7 @@ mod mem_profiler_stub;
 
 use std::{
 	cell::UnsafeCell,
-	net::{IpAddr, Ipv4Addr, SocketAddr},
+	net::{IpAddr, Ipv4Addr, SocketAddr}
 };
 
 pub(crate) use ::instruction_hooking::disassemble_env::DisassembleEnv;
@@ -39,19 +39,19 @@ fn debugger_shutdown() {
 fn get_default_mode() -> String {
 	match std::env::var("AUXTOOLS_DEBUG_MODE") {
 		Ok(val) => val,
-		Err(_) => "NONE".into(),
+		Err(_) => "NONE".into()
 	}
 }
 
 fn get_default_port() -> u16 {
 	match std::env::var("AUXTOOLS_DEBUG_PORT") {
 		Ok(val) => val.parse::<u16>().unwrap_or(server_types::DEFAULT_PORT),
-		Err(_) => server_types::DEFAULT_PORT,
+		Err(_) => server_types::DEFAULT_PORT
 	}
 }
 
 struct DebugServerInstructionHook<'a> {
-	debug_server: &'a mut UnsafeCell<Option<server::Server>>,
+	debug_server: &'a mut UnsafeCell<Option<server::Server>>
 }
 
 impl InstructionHook for DebugServerInstructionHook<'static> {
@@ -93,7 +93,7 @@ fn enable_debugging(mode: Value, port: Value) {
 	unsafe {
 		*DEBUG_SERVER.get() = Some(server);
 		debug_server_instruction_hook = DebugServerInstructionHook {
-			debug_server: &mut *std::ptr::addr_of_mut!(DEBUG_SERVER),
+			debug_server: &mut *std::ptr::addr_of_mut!(DEBUG_SERVER)
 		};
 
 		INSTRUCTION_HOOKS.get_mut().push(Box::new(debug_server_instruction_hook));

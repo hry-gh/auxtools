@@ -20,9 +20,9 @@ fn main() {
 				build.file("src/execute_instruction_hook.windows.asm");
 				build.file("src/514/execute_instruction_hook.windows.asm");
 			}
-			other => panic!("don't know how to build hook for family=\"windows\", env={:?}", other),
+			other => panic!("don't know how to build hook for family=\"windows\", env={:?}", other)
 		},
-		other => panic!("don't know how to build hook for family={:?}", other),
+		other => panic!("don't know how to build hook for family={:?}", other)
 	}
 
 	build.compile("instruction-hooking-cpp");

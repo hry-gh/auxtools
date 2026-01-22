@@ -1,6 +1,6 @@
 use crate::{
 	raw_types::{funcs, procs},
-	Proc, StringRef, Value,
+	Proc, StringRef, Value
 };
 
 pub struct StackFrame {
@@ -14,13 +14,13 @@ pub struct StackFrame {
 	pub args: Vec<(Option<StringRef>, Value)>,
 	pub locals: Vec<(StringRef, Value)>,
 	pub file_name: Option<StringRef>,
-	pub line_number: Option<u32>, /* pub time_to_resume: Option<u32>,
-	                               * TODO: current instruction & bytecode offset */
+	pub line_number: Option<u32> /* pub time_to_resume: Option<u32>,
+	                              * TODO: current instruction & bytecode offset */
 }
 
 pub struct CallStacks {
 	pub active: Vec<StackFrame>,
-	pub suspended: Vec<Vec<StackFrame>>,
+	pub suspended: Vec<Vec<StackFrame>>
 }
 
 impl StackFrame {
@@ -49,7 +49,7 @@ impl StackFrame {
 			.map(|i| {
 				(
 					local_names.get(i as usize).unwrap().clone(),
-					Value::from_raw(*((*context).locals).add(i as usize)),
+					Value::from_raw(*((*context).locals).add(i as usize))
 				)
 			})
 			.collect();
@@ -76,14 +76,14 @@ impl StackFrame {
 			args,
 			locals,
 			file_name,
-			line_number, // time_to_resume,
+			line_number // time_to_resume,
 		}
 	}
 }
 
 enum CallStackKind {
 	Active,
-	Suspended,
+	Suspended
 }
 
 impl Default for CallStacks {
@@ -111,7 +111,7 @@ impl CallStacks {
 
 		CallStacks {
 			active: unsafe { CallStacks::from_context(*funcs::CURRENT_EXECUTION_CONTEXT, CallStackKind::Active) },
-			suspended,
+			suspended
 		}
 	}
 
@@ -132,7 +132,7 @@ impl CallStacks {
 		// BYOND stores sleeping stacks' frames in reverse-order
 		match kind {
 			CallStackKind::Active => frames,
-			CallStackKind::Suspended => frames.into_iter().rev().collect(),
+			CallStackKind::Suspended => frames.into_iter().rev().collect()
 		}
 	}
 }
